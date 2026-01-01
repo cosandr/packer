@@ -52,6 +52,7 @@ d-i pkgsel/include string \
     bash-completion \
     binutils \
     ca-certificates \
+    chrony \
     cloud-guest-utils \
     curl \
     efibootmgr \
@@ -69,7 +70,6 @@ d-i pkgsel/include string \
     python3-apt \
     rsync \
     sudo \
-    systemd-timesyncd \
     vim \
     virt-what \
     wget
@@ -85,5 +85,5 @@ d-i preseed/late_command string \
     in-target bash -c 'update-grub' ; \
     in-target apt-get purge -y ifupdown ufw && rm -rf /etc/network ; \
     echo -e "[Match]\nType=ether\n\n[Network]\nDHCP=yes\n" > /target/etc/systemd/network/dhcp.network ; \
-    in-target systemctl enable systemd-networkd systemd-timesyncd ; \
+    in-target systemctl enable systemd-networkd ; \
     echo -e "nameserver 1.1.1.1\nnameserver 8.8.8.8" > /target/etc/resolv.conf ;
