@@ -18,16 +18,6 @@ variable "alma9_iso" {
   default = "https://almalinux.uib.no/9.6/isos/x86_64/AlmaLinux-9.6-x86_64-boot.iso"
 }
 
-# https://getfedora.org/security/
-variable "fedora_checksum" {
-  default = "file:https://download.fedoraproject.org/pub/fedora/linux/releases/41/Server/x86_64/iso/Fedora-Server-41-1.4-x86_64-CHECKSUM"
-}
-
-# https://fedoraproject.org/en/server/download
-variable "fedora_iso" {
-  default = "https://download.fedoraproject.org/pub/fedora/linux/releases/41/Server/x86_64/iso/Fedora-Server-netinst-x86_64-41-1.4.iso"
-}
-
 variable "rocky9_checksum" {
   default = "file:https://rockylinux.hi.no/9.6/isos/x86_64/CHECKSUM"
 }

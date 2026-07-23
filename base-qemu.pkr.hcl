@@ -41,23 +41,6 @@ build {
     iso_url      = var.alma9_iso
   }
 
-  ### Fedora ###
-  source "source.qemu.base" {
-    name             = "base-fedora41_btrfs"
-    vm_name          = format("base-fedora41_btrfs.%s", var.qemu_disk_format)
-    output_directory = "artifacts/base-fedora41_btrfs"
-    cd_content = {
-      "ks.cfg" = templatefile("ks.cfg.pkrtpl.hcl", {
-        repo_file       = "fedora",
-        parts_file      = "fedora-btrfs",
-        network_manager = "networkd",
-      }),
-    }
-    boot_command = local.efi_el9_command
-    iso_checksum = var.fedora_checksum
-    iso_url      = var.fedora_iso
-  }
-
   ### Rocky Linux ###
   source "source.qemu.base" {
     name             = "base-rocky9"

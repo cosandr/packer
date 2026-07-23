@@ -32,14 +32,6 @@ build {
     iso_url          = format("artifacts/base-alma9/base-alma9.%s", var.qemu_disk_format)
   }
 
-  ### Fedora ###
-  source "source.qemu.clone" {
-    name             = "fedora41_btrfs_packer"
-    vm_name          = format("fedora41_btrfs_packer.%s", var.qemu_disk_format)
-    output_directory = "artifacts/fedora41_btrfs_packer"
-    iso_url          = format("artifacts/base-fedora41_btrfs/base-fedora41_btrfs.%s", var.qemu_disk_format)
-  }
-
   ### Rocky Linux ###
   source "source.qemu.clone" {
     name             = "rocky9_packer"
