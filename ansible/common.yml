@@ -56,28 +56,13 @@
         - name: Copy apt sources
           ansible.builtin.copy:
             content: |
-              deb http://ftp.no.debian.org/debian {{ ansible_distribution_release | lower }} main contrib non-free
-
-              deb http://ftp.no.debian.org/debian {{ ansible_distribution_release | lower }}-updates main contrib non-free
-
+              deb http://deb.debian.org/debian {{ ansible_distribution_release | lower }} main contrib non-free
+              deb http://deb.debian.org/debian {{ ansible_distribution_release | lower }}-updates main contrib non-free
               deb http://deb.debian.org/debian-security {{ ansible_distribution_release | lower }}-security main contrib non-free
-
-              deb http://ftp.no.debian.org/debian {{ ansible_distribution_release | lower }}-backports main contrib non-free
             dest: "/etc/apt/sources.list"
             owner: root
             group: root
             mode: "0644"
-
-        # https://www.debian.org/releases/bookworm/amd64/release-notes/ch-information.html#non-free-split
-        - name: Disable Bookworm non-free-firmware notice
-          ansible.builtin.copy:
-            content: |
-              APT::Get::Update::SourceListWarnings::NonFreeFirmware "false";
-            dest: "/etc/apt/apt.conf.d/no-bookworm-firmware.conf"
-            owner: root
-            group: root
-            mode: "0644"
-          when: ansible_distribution_release | lower == "bookworm"
 
   roles:
     - role: hifis.toolkit.unattended_upgrades
