@@ -11,9 +11,9 @@ Base images are built using qemu on the localhost. To build with GUI, include `-
 
 ```sh
 # Build on an Archlinux host
-packer build -var-file arch.pkrvars.hcl -only 'qemu.base*' -except '*cs*' .
+packer build -var-file arch.pkrvars.hcl -only 'qemu.base*' .
 # Build on an M1 Mac, note that it is S L O W
-packer build -var-file mac.pkrvars.hcl -only 'qemu.base*' -except '*cs*' .
+packer build -var-file mac.pkrvars.hcl -only 'qemu.base*' .
 ```
 
 If building clones on localhost also, run `copy-artifacts.sh` with the "-s" option.
@@ -21,13 +21,13 @@ If building clones on localhost also, run `copy-artifacts.sh` with the "-s" opti
 Build clones with
 
 ```sh
-packer build -var-file arch.pkrvars.hcl -only 'qemu.*_packer' -except '*cs*' .
+packer build -var-file arch.pkrvars.hcl -only 'qemu.*_packer' .
 ```
 
 Copy images to theia
 
 ```sh
-find ./artifacts -type f -name '*_packer.*' -exec sh -c 'rsync -zvhu --progress {} root@theia:/mnt/ceph/libvirt/"$(basename {})"' \;
+find ./artifacts -type f -name '*_packer.*' -exec sh -c 'rsync -zvhu --progress {} root@theia:/var/lib/libvirt/images/"$(basename {})"' \;
 ```
 
 Force install galaxy requirements
