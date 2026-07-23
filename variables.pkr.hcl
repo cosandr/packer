@@ -10,18 +10,18 @@ variable "qemu_cpu_model" { default = "host" }
 
 # https://mirrors.almalinux.org/
 variable "alma9_checksum" {
-  default = "file:https://almalinux.uib.no/9.6/isos/x86_64/CHECKSUM"
+  default = "file:https://almalinux.uib.no/9.8/isos/x86_64/CHECKSUM"
 }
 
 # Need to update repo-alma9.cfg too
 variable "alma9_iso" {
-  default = "https://almalinux.uib.no/9.6/isos/x86_64/AlmaLinux-9.6-x86_64-boot.iso"
+  default = "https://almalinux.uib.no/9.8/isos/x86_64/AlmaLinux-9.8-x86_64-boot.iso"
 }
 
 variable "debian13_checksum" {
-  default = "file:https://cdimage.debian.org/debian-cd/13.4.0/amd64/iso-cd/SHA256SUMS"
+  default = "file:https://cdimage.debian.org/debian-cd/13.6.0/amd64/iso-cd/SHA256SUMS"
 }
 
 variable "debian13_iso" {
-  default = "https://cdimage.debian.org/debian-cd/13.4.0/amd64/iso-cd/debian-13.4.0-amd64-netinst.iso"
+  default = "https://cdimage.debian.org/debian-cd/13.6.0/amd64/iso-cd/debian-13.6.0-amd64-netinst.iso"
 }
