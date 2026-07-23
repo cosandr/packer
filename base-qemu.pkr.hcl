@@ -75,21 +75,6 @@ build {
     iso_url      = var.rocky9_iso
   }
 
-  ### Debian 12 ###
-  source "source.qemu.base" {
-    name             = "base-debian12"
-    vm_name          = format("base-debian12.%s", var.qemu_disk_format)
-    output_directory = "artifacts/base-debian12"
-    http_content = {
-      "/preseed.cfg" = templatefile("preseed.cfg.pkrtpl.hcl", {
-        parts_file = "regular",
-      }),
-    }
-    boot_command = local.deb_command
-    iso_checksum = var.debian12_checksum
-    iso_url      = var.debian12_iso
-  }
-
   ### Debian 13 ###
   source "source.qemu.base" {
     name             = "base-debian13"

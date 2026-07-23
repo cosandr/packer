@@ -37,14 +37,6 @@ variable "rocky9_iso" {
   default = "https://rockylinux.hi.no/9.6/isos/x86_64/Rocky-9.6-x86_64-boot.iso"
 }
 
-variable "debian12_checksum" {
-  default = "file:https://cdimage.debian.org/cdimage/archive/12.13.0/amd64/iso-cd/SHA256SUMS"
-}
-
-variable "debian12_iso" {
-  default = "https://cdimage.debian.org/cdimage/archive/12.13.0/amd64/iso-cd/debian-12.13.0-amd64-netinst.iso"
-}
-
 variable "debian13_checksum" {
   default = "file:https://cdimage.debian.org/debian-cd/13.4.0/amd64/iso-cd/SHA256SUMS"
 }
