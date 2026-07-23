@@ -75,12 +75,6 @@ if [ "$(rpm -E %fedora)" -ge 41 ]; then
   dnf install -y python3-libdnf5
 fi
 
-# Install rocky-release-security
-if [ "$(rpm -E %dist_name)" = "Rocky Linux" ]; then
-  dnf install -y rocky-release-security
-  rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-Rocky-SIG-Security
-fi
-
 %{ if network_manager == "networkd" ~}
 # Install EPEL if not Fedora
 if [ "$(rpm -E %fedora)" = "%fedora" ]; then

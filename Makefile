@@ -1,6 +1,6 @@
-BUILDS			= alma9 rocky9 debian13
+BUILDS			= alma9 debian13
 BUILDS_BASE		= $(addprefix base-, $(BUILDS))
-BUILDS_CLONE 	= $(BUILDS) rocky9_intelgpu
+BUILDS_CLONE 	= $(BUILDS)
 BUILDS_CLONE	:= $(addprefix clone-, $(BUILDS_CLONE))
 REMOTE_DIR		= /var/lib/libvirt/images
 

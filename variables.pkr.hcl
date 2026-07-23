@@ -18,15 +18,6 @@ variable "alma9_iso" {
   default = "https://almalinux.uib.no/9.6/isos/x86_64/AlmaLinux-9.6-x86_64-boot.iso"
 }
 
-variable "rocky9_checksum" {
-  default = "file:https://rockylinux.hi.no/9.6/isos/x86_64/CHECKSUM"
-}
-
-# Need to update repo-rocky9.cfg too
-variable "rocky9_iso" {
-  default = "https://rockylinux.hi.no/9.6/isos/x86_64/Rocky-9.6-x86_64-boot.iso"
-}
-
 variable "debian13_checksum" {
   default = "file:https://cdimage.debian.org/debian-cd/13.4.0/amd64/iso-cd/SHA256SUMS"
 }

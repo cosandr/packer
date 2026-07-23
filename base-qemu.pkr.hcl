@@ -41,23 +41,6 @@ build {
     iso_url      = var.alma9_iso
   }
 
-  ### Rocky Linux ###
-  source "source.qemu.base" {
-    name             = "base-rocky9"
-    vm_name          = format("base-rocky9.%s", var.qemu_disk_format)
-    output_directory = "artifacts/base-rocky9"
-    cd_content = {
-      "ks.cfg" = templatefile("ks.cfg.pkrtpl.hcl", {
-        repo_file       = "rocky9",
-        parts_file      = "ext4",
-        network_manager = "networkd",
-      }),
-    }
-    boot_command = local.efi_el9_command
-    iso_checksum = var.rocky9_checksum
-    iso_url      = var.rocky9_iso
-  }
-
   ### Debian 13 ###
   source "source.qemu.base" {
     name             = "base-debian13"

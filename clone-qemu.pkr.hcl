@@ -32,21 +32,6 @@ build {
     iso_url          = format("artifacts/base-alma9/base-alma9.%s", var.qemu_disk_format)
   }
 
-  ### Rocky Linux ###
-  source "source.qemu.clone" {
-    name             = "rocky9_packer"
-    vm_name          = format("rocky9_packer.%s", var.qemu_disk_format)
-    output_directory = "artifacts/rocky9_packer"
-    iso_url          = format("artifacts/base-rocky9/base-rocky9.%s", var.qemu_disk_format)
-  }
-
-  source "source.qemu.clone" {
-    name             = "rocky9_intelgpu_packer"
-    vm_name          = format("rocky9_intelgpu_packer.%s", var.qemu_disk_format)
-    output_directory = "artifacts/rocky9_intelgpu_packer"
-    iso_url          = format("artifacts/base-rocky9/base-rocky9.%s", var.qemu_disk_format)
-  }
-
   ### Debian 13 ###
   source "source.qemu.clone" {
     name             = "debian13_packer"
