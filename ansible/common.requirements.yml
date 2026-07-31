@@ -2,7 +2,7 @@
 
 collections:
   - name: hifis.toolkit
-    version: '>4.0,<5.0'
+    version: '6.3.2'
 
 roles:
   - name: cosandr.dnf_automatic
@@ -17,4 +17,4 @@ roles:
   - name: cosandr.firewall_config
     src: https://github.com/cosandr/ansible-role-firewall-config.git
     scm: git
-    version: v1
+    version: master

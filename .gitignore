@@ -4,3 +4,4 @@ packer_cache/
 *.auto.pkrvars.hcl
 !*/home.auto.pkrvars.hcl
 artifacts/
+.ansible/
