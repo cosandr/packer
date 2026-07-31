@@ -68,6 +68,7 @@ d-i pkgsel/include string \
     openssl \
     perl \
     python3-apt \
+    python3-debian \
     rsync \
     sudo \
     vim \
