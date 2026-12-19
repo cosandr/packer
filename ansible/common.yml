@@ -168,7 +168,10 @@
       ansible.posix.authorized_key:
         user: root
         state: present
-        key: "{{ lookup('file', 'authorized_keys') }}"
+        key: |-
+          {{ lookup('url', 'https://raw.githubusercontent.com/cosandr/dotfiles/master/private_dot_ssh/private_desktop_ecdsa.pub') | trim }}
+          {{ lookup('url', 'https://raw.githubusercontent.com/cosandr/dotfiles/master/private_dot_ssh/private_laptop_ecdsa.pub') | trim }}
+          {{ lookup('url', 'https://raw.githubusercontent.com/cosandr/dotfiles/master/private_dot_ssh/private_mac_ecdsa.pub') | trim }}
 
     - name: Set more secure root password
       ansible.builtin.user:
